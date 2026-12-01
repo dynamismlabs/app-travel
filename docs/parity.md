@@ -39,7 +39,7 @@ The other findings are things Travel works around itself that the kit or Ri shou
 
 | Line | Was | Now |
 | --- | --- | --- |
-| Restart on a Mac (kit #28) | Restart in Ri for People on a Mac mini failed with launchd's "Try re-running the command as root for richer errors." and left the app stopped | Core 0.2.4 waits for launchd to let the old process go and restarts a still-loaded service in place |
+| Restart on a Mac (kit #28) | Restart in Ri for CRM on a Mac mini failed with launchd's "Try re-running the command as root for richer errors." and left the app stopped | Core 0.2.4 waits for launchd to let the old process go and restarts a still-loaded service in place |
 | The upgrade | Kit `b38d373`, core 0.2.3 | `upgrade` to core 0.2.4 (sha256 `0d5eaa94…`) committed `f79238f` and switched `local.travel` from `fc4c9fe`. Nothing in Travel needed changing |
 
 ### What moved for v0.1.6 (kit #27, core 0.2.3)
@@ -343,7 +343,7 @@ Checked on November 16, 2026. "Ri" is a **disposable Ri at f55cdf96** on this Ma
 | Phone and desktop widths | 390 px fits, no sideways scroll; 1396 px | Not checked | Pending | Pending |
 | View size and load time | View 1,080,582 bytes. Warm reload 0.6 s, open by link 8 s (Ri's dev server) | Not measured | Pending | Pending |
 
-Ri's desktop app uses the same pages and host code as Ri on the web, and passed these checks for People, Job search and Bookmarks. For Travel, the disposable desktop's development server stalled for over 3 minutes several times under this Mac's load (load average around 200), and Ri's watchdog kept restarting it, so Travel's screen didn't finish opening there. Load times are from Ri's development server, so they're upper bounds. The disposable Ri had no model harness, so the cards and reading an @ item at send weren't checked.
+Ri's desktop app uses the same pages and host code as Ri on the web, and passed these checks for CRM, Job search and Bookmarks. For Travel, the disposable desktop's development server stalled for over 3 minutes several times under this Mac's load (load average around 200), and Ri's watchdog kept restarting it, so Travel's screen didn't finish opening there. Load times are from Ri's development server, so they're upper bounds. The disposable Ri had no model harness, so the cards and reading an @ item at send weren't checked.
 
 Found in Ri and fixed in Travel: Ri refuses a whole server whose tool takes an input named `account`, which it reserves, so Ri couldn't add Travel at all. `setup_source`, `list_calendars` and `pause_source` now take `sourceAccount` (commit aeec62b, with a contract test). `pnpm typecheck` and `pnpm test` pass: 9 files, 107 tests.
 
