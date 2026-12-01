@@ -20,6 +20,12 @@ On core 0.2.2 the whole app also works inside an assistant, verified in the kit'
 
 The other findings are things Travel works around itself that the kit or Ri should fix; they're under "What the kit and Ri should change".
 
+### What moved for v0.1.9 (kit #36, core 0.2.12)
+
+| Line | Was | Now |
+| --- | --- | --- |
+| Connect again (kit #36) | Starting it deleted Travel's connection to Ri before you approved, so canceling or closing Ri's window left Travel disconnected and its Gmail and Calendar sync stopped | The connection stays until a new approval finishes and replaces it |
+
 ### What moved for v0.1.8 (kit #29 to #35, core 0.2.11)
 
 | Line | Was | Now |
